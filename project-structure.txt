@@ -1,0 +1,200 @@
+# E-commerce Backend Project Structure
+
+## 📁 Root Directory
+```
+/
+├── src/                    # Source code
+├── test/                   # Test files
+├── database/               # Database migrations & seeds
+├── docs/                   # Additional documentation
+├── .env.example           # Environment template
+├── package.json           # Dependencies & scripts
+├── tsconfig.json          # TypeScript configuration
+├── jest.config.js         # Jest testing configuration
+└── README.md              # Project documentation
+```
+
+## 📁 Source Code Structure (`src/`)
+
+```
+src/
+├── auth/                   # Authentication & Authorization
+│   ├── auth.controller.ts
+│   ├── auth.service.ts
+│   ├── auth.module.ts
+│   ├── dto/
+│   ├── guards/
+│   └── strategies/
+│
+├── products/               # Product Management
+│   ├── products.controller.ts
+│   ├── products.service.ts
+│   ├── products.module.ts
+│   ├── dto/
+│   └── entities/
+│
+├── categories/             # Category Management
+│   ├── categories.controller.ts
+│   ├── categories.service.ts
+│   ├── categories.module.ts
+│   ├── dto/
+│   └── entities/
+│
+├── inventory/              # Inventory Management
+│   ├── inventory.controller.ts
+│   ├── inventory.service.ts
+│   ├── inventory.module.ts
+│   ├── dto/
+│   └── entities/
+│
+├── orders/                 # Order Processing
+│   ├── orders.controller.ts
+│   ├── orders.service.ts
+│   ├── orders.module.ts
+│   ├── dto/
+│   └── entities/
+│
+├── users/                  # User Management
+│   ├── users.controller.ts
+│   ├── users.service.ts
+│   ├── users.module.ts
+│   ├── dto/
+│   └── entities/
+│
+├── common/                 # Shared Components
+│   ├── decorators/         # Custom decorators
+│   ├── filters/           # Exception filters
+│   ├── guards/            # Authentication guards
+│   ├── interceptors/      # Request/Response interceptors
+│   ├── middleware/        # Custom middleware
+│   ├── pipes/             # Validation pipes
+│   └── utils/             # Utility functions
+│
+├── config/                 # Configuration
+│   ├── database.config.ts
+│   ├── jwt.config.ts
+│   └── app.config.ts
+│
+├── database/               # Database Layer
+│   ├── knex.config.ts     # Knex configuration
+│   ├── migrations/        # Database migrations
+│   ├── seeds/             # Database seeds
+│   └── database.service.ts
+│
+├── app.module.ts          # Root application module
+├── app.controller.ts      # Root controller
+├── app.service.ts         # Root service
+└── main.ts                # Application entry point
+```
+
+## 🎯 Purpose of Each Folder
+
+### `/auth`
+- Handles user authentication and authorization
+- JWT token management
+- Login, register, refresh token endpoints
+- Authentication guards and strategies
+
+### `/products`
+- Product CRUD operations
+- Product search and filtering
+- Product image management
+- Product categorization
+
+### `/categories`
+- Category hierarchy management
+- Category CRUD operations
+- Category-product relationships
+
+### `/inventory`
+- Stock level tracking
+- Inventory updates
+- Low stock alerts
+- Stock history
+
+### `/orders`
+- Order creation and management
+- Order status updates
+- Order item management
+- Order history
+
+### `/users`
+- User profile management
+- User roles and permissions
+- User CRUD operations
+
+### `/common`
+- Shared utilities, decorators, and middleware
+- Global exception filters
+- Custom validation pipes
+- Response interceptors
+
+### `/config`
+- Environment-based configuration
+- Database connection settings
+- JWT configuration
+- Application settings
+
+### `/database`
+- Knex.js setup and configuration
+- Database migrations
+- Seed data for development
+
+## 🏗️ Architecture Patterns
+
+### 1. **Modular Architecture**
+- Each feature is organized into its own module
+- Clear separation of concerns
+- Dependency injection throughout
+
+### 2. **Controller-Service-Repository Pattern**
+- Controllers handle HTTP requests/responses
+- Services contain business logic
+- Database layer handles data persistence
+
+### 3. **DTO (Data Transfer Object) Pattern**
+- Input validation using class-validator
+- Type safety for API requests/responses
+- Clear API contracts
+
+### 4. **Guard Pattern**
+- Authentication and authorization guards
+- Role-based access control
+- Route protection
+
+## 📝 Naming Conventions
+
+### Files & Directories
+- **camelCase** for TypeScript files
+- **kebab-case** for directories
+- **PascalCase** for classes and interfaces
+
+### Code Conventions
+- **camelCase** for variables and methods
+- **PascalCase** for classes, interfaces, and DTOs
+- **UPPER_SNAKE_CASE** for constants and environment variables
+
+### API Conventions
+- **camelCase** for JSON properties
+- **kebab-case** for URL paths
+- **plural nouns** for resource endpoints
+
+## 🔄 Data Flow
+
+1. **Request** → Controller → Service → Database
+2. **Response** ← Controller ← Service ← Database
+3. **Validation** at DTO level
+4. **Authentication** at Guard level
+5. **Error Handling** at Filter level
+
+## 🧪 Testing Structure
+
+```
+test/
+├── unit/                  # Unit tests
+├── integration/           # Integration tests
+├── e2e/                   # End-to-end tests
+└── fixtures/              # Test data
+```
+
+This structure ensures maintainability, scalability, and follows NestJS best practices.
